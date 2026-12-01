@@ -100,6 +100,8 @@ class Game:
             self._expect(self.physical.pop())
         else:
             self._next_turn()
+            if self.phase is Phase.MY_TURN:
+                self.speaker.say("Your turn")
 
     def _sync(self, moves: tuple[str, ...]) -> None:
         if self.phase not in WATCHING:
